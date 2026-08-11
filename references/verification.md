@@ -29,6 +29,7 @@ Self-scores are summaries, not evidence.
 - `projection_firewall`: render, clipboard, export, print, and accessibility consume the same allowlisted public projection.
 - `encoding_integrity`: replacement characters, mojibake, broken escapes, invalid Unicode, and unsupported markup do not reach the finished surface.
 - `semantic_nonredundancy`: each result, derivation, evidence item, caveat, and next action has one primary location; every repeat has a distinct user job.
+- `repository_readme`: when the artifact is a README, repository identity, primary reader action, commands, links, support and issue boundaries, security route when needed, license, and product/source distinctions are correct; generation process and sample analysis remain absent from the public document.
 
 ## Repair packet
 
@@ -55,3 +56,4 @@ Test at least:
 4. A dense tool or conversation UI that correctly rejects a sparse cinematic landing-page seed.
 5. A registry-only named site that triggers live ephemeral compilation rather than invented stored knowledge.
 6. An AI-backed tool receiving fenced JSON, malformed markup, duplicate explanations, internal errors, and corrupted characters without leaking them into screen, copy, or export.
+7. A Chinese GitHub README routed once as a concise repository gateway and once as a long catalog, proving that required density follows the reader job rather than a fixed line target.

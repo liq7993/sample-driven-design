@@ -1,17 +1,18 @@
 ---
 name: sample-driven-design
-description: Use a sample-driven design OS to turn short or underspecified requests into original websites, apps, conversation UIs, comics, artwork lettering or watermarks, visual briefs, DESIGN.md files, validated textual JSON blueprints, or implementation plans. Use when Codex should learn a problem-solving pattern from curated site samples; temporarily inspect a named official website without permanently storing it; reconstruct, transfer, or fuse recognizable visual qualities; choose a style from composable axes; improve Chinese copy, fonts, semantic emphasis, line breaking, layout, and copyability; preserve explicit user taste without universalizing it; prevent developer metadata, raw AI output, meaningless code, mojibake, placeholder residue, or repeated explanations from leaking into a finished interface; or verify and repair a design through evidence-backed feedback loops.
+description: Use a sample-driven design OS to turn short or underspecified requests into original websites, apps, conversation UIs, comics, artwork lettering or watermarks, repository READMEs, visual briefs, DESIGN.md files, validated textual JSON blueprints, or implementation plans. Use when Codex should learn a problem-solving pattern from curated site or GitHub README samples; temporarily inspect a named official website without permanently storing it; design or rewrite a pure Chinese or English open-source README; reconstruct, transfer, or fuse recognizable visual qualities; choose a style from composable axes; improve Chinese copy, fonts, semantic emphasis, line breaking, layout, and copyability; preserve explicit user taste without universalizing it; prevent developer metadata, raw AI output, meaningless code, mojibake, placeholder residue, or repeated explanations from leaking into a finished interface; or verify and repair a design through evidence-backed feedback loops.
 ---
 
 # Sample-Driven Design OS
 
-Solve each design problem again from evidence. Do not train a model, fill a universal template, or treat a brand name as a theme token. Use 25 curated seed cases as worked examples of how to observe, hypothesize, transfer, reject, implement, and verify. Use the official-site registry as an open bibliography: fetch named or relevant sites only when the current task needs them, compile a temporary sample, and discard it unless the user explicitly asks to promote it.
+Solve each design problem again from evidence. Do not train a model, fill a universal template, or treat a brand name as a theme token. Use 25 curated site cases and a separate 25-case GitHub README corpus as worked examples of how to observe, hypothesize, transfer, reject, implement, and verify. Use the official-site registry as an open bibliography: fetch named or relevant sites only when the current task needs them, compile a temporary sample, and discard it unless the user explicitly asks to promote it.
 
 ## Core model
 
 ```text
 preinput_mount
   ├─ 25 seed cases
+  ├─ 25 GitHub README cases
   ├─ official-site registry
   ├─ style grammar
   ├─ Chinese design rules
@@ -30,6 +31,7 @@ Keep public samples, project facts, user taste, and temporary observations in se
 Read [references/design-os.md](references/design-os.md) for the state graph. Always read [references/self-input.md](references/self-input.md). Then route selectively:
 
 - Seed selection or a named website: read [references/sample-contract.md](references/sample-contract.md) and query `scripts/design_os.py`.
+- GitHub repository README creation or revision: read [references/readme-design.md](references/readme-design.md) and query the retained README corpus.
 - Style selection, reconstruction, transfer, or fusion: read [references/style-grammar.md](references/style-grammar.md).
 - Any Simplified Chinese output or mixed CJK/Latin interface: read [references/chinese-design.md](references/chinese-design.md).
 - Any user-facing frontend, AI-generated interface, renderer, copy/export surface, or implementation: read [references/surface-purity.md](references/surface-purity.md).
@@ -58,6 +60,9 @@ python3 scripts/design_os.py --list-seeds
 python3 scripts/design_os.py --match "中文 旗舰 产品 叙事"
 python3 scripts/design_os.py --resolve apple
 python3 scripts/design_os.py --resolve samsung
+python3 scripts/design_os.py --readme-samples
+python3 scripts/design_os.py --match-readme "中文 简洁 安装 开源 仓库"
+python3 scripts/design_os.py --resolve-readme shadcn-ui-readme
 python3 scripts/design_os.py --styles
 python3 scripts/design_os.py --taste-memory
 ```
@@ -123,6 +128,8 @@ Treat API contracts, model names, provider state, backend status, skill ids, tra
 
 Assign every visible unit one user job and one primary location. A summary, formula block, explanation, tooltip, export, or status line may repeat information only when the second placement serves a distinct task. Reject `undefined`, `[object Object]`, unintended code fences, raw braces/keys, replacement characters, mojibake, broken escapes, placeholder copy, and duplicated conclusions before render. See [references/surface-purity.md](references/surface-purity.md) for the binding contract and adversarial checks.
 
+For a repository README, route by reader job before drafting. A router, quickstart, source-build guide, SDK handbook, community surface, and catalog require different densities. Select one README anchor and at most two counterforces; transfer their operators and tests, not their prose, badge rows, images, or section order. Keep generation process, sample rankings, OS terminology, local paths, secrets, and validation internals out of the public README.
+
 ## Verify and repair
 
 Do not use self-assigned scores as evidence. For implementations, prefer rendered screenshots, computed typography, task completion, responsive and accessibility checks, loading/failure states, public-projection inspection, malformed-response tests, and copy/export serialization. For plans, provide falsifiable user prompts and mark unrun gates provisional.
@@ -141,6 +148,7 @@ Follow the user's requested artifact. If unspecified:
 
 - For a request to build or change a project, implement and verify it; do not dump internal state.
 - For a reusable project design language, output `DESIGN.md`.
+- For a repository-facing introduction or open-source handoff, output a rendered and link-checked `README.md` using [references/readme-design.md](references/readme-design.md).
 - For a planning request, output a concise design direction plus textual spatial render.
 - For machine orchestration, output a validated JSON design state.
 - For a narrow visual choice, output the decision, evidence, and rejection rationale.
@@ -149,7 +157,7 @@ The OS state is not automatically the user-facing result.
 
 ## Boundaries
 
-- Store human-authored observations, operators, tests, and official URLs; do not redistribute site screenshots, copy, logos, proprietary fonts, or source code.
+- Store human-authored observations, operators, tests, and official URLs; do not redistribute site or README screenshots, source prose, badge rows, logos, proprietary fonts, or source code.
 - Use living artists only for high-level traits; do not imitate a signature identity or claim authorship.
 - Do not claim a temporary fetch, planned test, or unavailable font passed.
 - Do not let public references silently update personal taste memory.

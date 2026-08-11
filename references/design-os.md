@@ -4,7 +4,7 @@
 
 Keep these independent:
 
-- `preinput`: seed index, URL registry, style grammar, Chinese rules, negative specimens.
+- `preinput`: site seed index, GitHub README corpus, URL registry, style grammar, Chinese rules, negative specimens.
 - `self_input`: current request compiled into a problem signature and constraints.
 - `project_state`: content, assets, implementation facts, unknowns, and test results.
 - `surface_projection`: allowlisted user-visible units plus semantic ownership and consistency targets.

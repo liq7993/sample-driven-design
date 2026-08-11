@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREINPUT = ROOT / "assets" / "preinput"
 FILES = {
     "seeds": PREINPUT / "seed-samples.v1.json",
+    "readmes": PREINPUT / "readme-samples.v1.json",
     "registry": PREINPUT / "official-sites.v1.json",
     "styles": PREINPUT / "style-grammar.v1.json",
     "negatives": PREINPUT / "negative-samples.v1.json",
@@ -41,6 +42,18 @@ ALLOWED_SEED_STATUSES = {
     "seed_verified_secondary",
     "seed_partial_dynamic",
     "seed_reverify_before_use",
+}
+
+ALLOWED_README_ARCHETYPES = {
+    "repository-router",
+    "concept-and-adoption",
+    "quickstart-product",
+    "source-build-guide",
+    "sdk-handbook",
+    "product-repository-boundary",
+    "community-mission",
+    "bilingual-ecosystem",
+    "readme-as-catalog",
 }
 
 REQUIRED_SURFACE_PURITY_NEGATIVES = {
@@ -78,11 +91,21 @@ QUERY_EXPANSIONS = {
     "技术": ["technical", "technology", "spec", "developer", "技术"],
     "诗意": ["literary", "poetic", "kai", "editorial", "诗意"],
     "摄影": ["photography", "documentary", "cinematic", "摄影"],
-    "社区": ["community", "social", "feed", "社区"],
+    "社区": ["community", "social", "feed", "support", "mission", "社区"],
     "公共": ["public-service", "institutional", "accessibility", "公共"],
     "高端": ["premium", "luxury", "quiet-confident", "高端"],
     "品牌": ["brand", "campaign", "editorial", "品牌"],
     "游戏": ["gaming", "worldbuilding", "playful", "游戏"],
+    "说明": ["readme", "documentation", "guide", "说明"],
+    "仓库": ["repository", "source", "project", "仓库"],
+    "开源": ["open-source", "license", "community", "开源"],
+    "安装": ["install", "quickstart", "first-success", "安装"],
+    "文档": ["documentation", "reference", "router", "文档"],
+    "贡献": ["contributing", "community", "issues", "贡献"],
+    "许可": ["license", "boundary", "许可"],
+    "目录": ["catalog", "index", "taxonomy", "目录"],
+    "简洁": ["concise", "router", "minimal", "简洁"],
+    "双语": ["bilingual", "translation", "chinese", "双语"],
 }
 
 
@@ -162,6 +185,90 @@ def validate_data(data: dict[str, dict[str, Any]]) -> dict[str, Any]:
         require(bool(sample.get("operators")), f"seed {sid}: needs at least one operator", errors)
         require(bool(sample.get("negative_tests")), f"seed {sid}: needs at least one negative test", errors)
 
+    readmes = data["readmes"].get("samples")
+    require(isinstance(readmes, list), "readmes.samples must be a list", errors)
+    readmes = readmes if isinstance(readmes, list) else []
+    require(len(readmes) == 25, f"expected exactly 25 README samples, found {len(readmes)}", errors)
+    unique_ids(readmes, "README samples", errors)
+    required_readme_fields = {
+        "id",
+        "repository",
+        "source",
+        "archetype",
+        "snapshot",
+        "problem_signature",
+        "observed_relations",
+        "causal_hypotheses",
+        "operators",
+        "chinese_transfer",
+        "contraindications",
+        "negative_tests",
+    }
+    for sample in readmes:
+        rid = sample.get("id", "?")
+        missing = sorted(required_readme_fields - set(sample))
+        require(not missing, f"README sample {rid}: missing fields {missing}", errors)
+        repository = sample.get("repository")
+        require(
+            isinstance(repository, str) and bool(re.fullmatch(r"[^/\s]+/[^/\s]+", repository)),
+            f"README sample {rid}: repository must be owner/name",
+            errors,
+        )
+        source_value = sample.get("source", {})
+        require(isinstance(source_value, dict), f"README sample {rid}: source must be an object", errors)
+        source = source_value if isinstance(source_value, dict) else {}
+        source_url = source.get("url")
+        require(
+            isinstance(source_url, str) and source_url.startswith("https://github.com/"),
+            f"README sample {rid}: source.url must be an official GitHub URL",
+            errors,
+        )
+        require(bool(source.get("observed_at")), f"README sample {rid}: source.observed_at is empty", errors)
+        require(
+            source.get("verification_status") == "snapshot_reverify_before_use",
+            f"README sample {rid}: must remain snapshot_reverify_before_use",
+            errors,
+        )
+        require(
+            sample.get("archetype") in ALLOWED_README_ARCHETYPES,
+            f"README sample {rid}: unknown archetype {sample.get('archetype')}",
+            errors,
+        )
+        snapshot_value = sample.get("snapshot", {})
+        require(isinstance(snapshot_value, dict), f"README sample {rid}: snapshot must be an object", errors)
+        snapshot = snapshot_value if isinstance(snapshot_value, dict) else {}
+        for field in ("lines", "images", "badges", "code_blocks", "table_lines"):
+            require(
+                isinstance(snapshot.get(field), int) and snapshot.get(field) >= 0,
+                f"README sample {rid}: snapshot.{field} must be a non-negative integer",
+                errors,
+            )
+        require(bool(sample.get("observed_relations")), f"README sample {rid}: needs observed relations", errors)
+        require(bool(sample.get("operators")), f"README sample {rid}: needs at least one operator", errors)
+        require(bool(sample.get("negative_tests")), f"README sample {rid}: needs at least one negative test", errors)
+        hypotheses = sample.get("causal_hypotheses", [])
+        require(isinstance(hypotheses, list) and bool(hypotheses), f"README sample {rid}: needs a causal hypothesis", errors)
+        if isinstance(hypotheses, list):
+            for index, hypothesis_value in enumerate(hypotheses):
+                require(
+                    isinstance(hypothesis_value, dict),
+                    f"README sample {rid}: hypothesis {index} must be an object",
+                    errors,
+                )
+                hypothesis = hypothesis_value if isinstance(hypothesis_value, dict) else {}
+                for field in ("claim", "evidence", "confidence", "counterexample"):
+                    require(
+                        bool(hypothesis.get(field)) or hypothesis.get(field) == 0,
+                        f"README sample {rid}: hypothesis {index} missing {field}",
+                        errors,
+                    )
+                confidence = hypothesis.get("confidence")
+                require(
+                    isinstance(confidence, (int, float)) and 0 <= confidence <= 1,
+                    f"README sample {rid}: hypothesis {index} confidence must be between 0 and 1",
+                    errors,
+                )
+
     sites = data["registry"].get("sites")
     require(isinstance(sites, list), "registry.sites must be a list", errors)
     sites = sites if isinstance(sites, list) else []
@@ -233,6 +340,7 @@ def validate_data(data: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "ok": not errors,
         "counts": {
             "seed_samples": len(seeds),
+            "readme_samples": len(readmes),
             "registry_only_sites": len(sites),
             "style_presets": len(presets),
             "negative_specimens": len(negatives),
@@ -267,6 +375,7 @@ def score_item(item: dict[str, Any], terms: Iterable[str]) -> tuple[float, list[
     signature = flatten_text(item.get("problem_signature", [])).lower()
     context = flatten_text(item.get("context", {})).lower()
     axes = flatten_text(item.get("style_axes", {})).lower()
+    archetype = flatten_text(item.get("archetype", "")).lower()
     full = flatten_text(item).lower()
     score = 0.0
     matched: list[str] = []
@@ -278,6 +387,8 @@ def score_item(item: dict[str, Any], terms: Iterable[str]) -> tuple[float, list[
             term_score = max(term_score, 3.0)
         if term in axes:
             term_score = max(term_score, 2.5)
+        if term in archetype:
+            term_score = max(term_score, 4.0)
         if term in full:
             term_score = max(term_score, 1.0)
         if term_score:
@@ -324,6 +435,82 @@ def match_seeds(data: dict[str, dict[str, Any]], query: str, limit: int) -> list
         "instruction": "Select one structural anchor and at most two counterforces; inspect contraindications before mounting.",
     })
     return results
+
+
+def list_readme_samples(data: dict[str, dict[str, Any]]) -> None:
+    rows = [
+        {
+            "id": sample["id"],
+            "repository": sample["repository"],
+            "archetype": sample["archetype"],
+            "problem_signature": sample["problem_signature"],
+        }
+        for sample in data["readmes"]["samples"]
+    ]
+    print_json({
+        "kind": "retained_github_readme_index",
+        "count": len(rows),
+        "samples": rows,
+        "instruction": "Match the repository job before length, popularity, or visual decoration.",
+    })
+
+
+def rank_readme_samples(
+    data: dict[str, dict[str, Any]], query: str, limit: int
+) -> tuple[list[str], list[tuple[float, dict[str, Any], list[str]]]]:
+    terms = query_terms(query)
+    scored: list[tuple[float, dict[str, Any], list[str]]] = []
+    for sample in data["readmes"]["samples"]:
+        score, matched = score_item(sample, terms)
+        if score:
+            scored.append((score, sample, matched))
+    scored.sort(key=lambda row: (-row[0], row[1]["id"]))
+    return terms, scored[:limit]
+
+
+def match_readme_samples(data: dict[str, dict[str, Any]], query: str, limit: int) -> list[dict[str, Any]]:
+    terms, scored = rank_readme_samples(data, query, limit)
+    results = [
+        {
+            "id": sample["id"],
+            "repository": sample["repository"],
+            "score": score,
+            "matched_terms": matched,
+            "archetype": sample["archetype"],
+            "problem_signature": sample["problem_signature"],
+            "contraindications": sample["contraindications"],
+        }
+        for score, sample, matched in scored
+    ]
+    print_json({
+        "kind": "github_readme_match",
+        "query": query,
+        "expanded_terms": terms,
+        "results": results,
+        "instruction": "Select one archetype-compatible anchor and at most two counterforces; length is evidence, not a quality target.",
+    })
+    return results
+
+
+def resolve_readme_sample(data: dict[str, dict[str, Any]], identifier: str) -> dict[str, Any]:
+    key = identifier.strip().lower()
+    samples = data["readmes"]["samples"]
+    by_id = {sample["id"].lower(): sample for sample in samples}
+    by_repo = {sample["repository"].lower(): sample for sample in samples}
+    if key in by_id or key in by_repo:
+        sample = by_id.get(key) or by_repo[key]
+        result = {
+            "kind": "retained_github_readme_sample",
+            "persistence": "dated_structural_analysis",
+            "sample": sample,
+            "mount_instruction": "Transfer the operator and negative tests, not source prose, section order, badges, or visual assets.",
+            "current_source_policy": "Open the source URL again before claiming the current README still has this structure.",
+        }
+        print_json(result)
+        return result
+    choices = list(by_id) + list(by_repo)
+    suggestions = difflib.get_close_matches(key, choices, n=5, cutoff=0.4)
+    raise ValidationError(f"unknown README sample: {identifier!r}; suggestions: {suggestions}")
 
 
 def resolve(data: dict[str, dict[str, Any]], identifier: str) -> dict[str, Any]:
@@ -417,6 +604,7 @@ def show_style(data: dict[str, dict[str, Any]], identifier: str) -> dict[str, An
 def self_test(data: dict[str, dict[str, Any]]) -> dict[str, Any]:
     validation = validate_data(data)
     seed_ids = {sample["id"] for sample in data["seeds"]["samples"]}
+    readme_ids = {sample["id"] for sample in data["readmes"]["samples"]}
     site_ids = {site["id"] for site in data["registry"]["sites"]}
     checks = {
         "apple_is_retained_seed": "apple" in seed_ids,
@@ -436,6 +624,16 @@ def self_test(data: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "semantic_headline_negatives_exist": REQUIRED_SEMANTIC_HEADLINE_NEGATIVES.issubset(
             {item["id"] for item in data["negatives"]["specimens"]}
         ),
+        "readme_sample_count_is_25": len(readme_ids) == 25,
+        "readme_reference_is_mounted": (ROOT / "references" / "readme-design.md").is_file(),
+        "readme_router_and_handbook_contrast_exists": {
+            "shadcn-ui-readme",
+            "openai-python-readme",
+        }.issubset(readme_ids),
+        "readme_length_is_not_a_quality_gate": (
+            min(sample["snapshot"]["lines"] for sample in data["readmes"]["samples"]) < 25
+            and max(sample["snapshot"]["lines"] for sample in data["readmes"]["samples"]) > 2000
+        ),
     }
     terms = query_terms("中文 旗舰 产品 叙事")
     ranked = sorted(
@@ -443,9 +641,19 @@ def self_test(data: dict[str, dict[str, Any]]) -> dict[str, Any]:
         reverse=True,
     )
     checks["bilingual_seed_match_works"] = bool(ranked and ranked[0][0] > 0)
+    _, readme_ranked = rank_readme_samples(data, "中文 简洁 安装 开源 仓库", 5)
+    checks["readme_sample_match_works"] = bool(readme_ranked and readme_ranked[0][0] > 0)
     if not all(checks.values()):
         raise ValidationError(f"self-test failed: {checks}")
-    return {"ok": True, "validation": validation["counts"], "checks": checks, "top_match_probe": ranked[:5]}
+    return {
+        "ok": True,
+        "validation": validation["counts"],
+        "checks": checks,
+        "top_match_probe": ranked[:5],
+        "top_readme_match_probe": [
+            (score, sample["id"]) for score, sample, _ in readme_ranked
+        ],
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -454,6 +662,9 @@ def build_parser() -> argparse.ArgumentParser:
     group.add_argument("--list-seeds", action="store_true", help="List the 25 retained worked examples.")
     group.add_argument("--match", metavar="QUERY", help="Rank retained seeds against a problem signature.")
     group.add_argument("--resolve", metavar="ID", help="Resolve an id/name as retained seed or registry-only live pointer.")
+    group.add_argument("--readme-samples", action="store_true", help="List the 25 retained GitHub README examples.")
+    group.add_argument("--match-readme", metavar="QUERY", help="Rank retained README examples against a repository job.")
+    group.add_argument("--resolve-readme", metavar="ID", help="Resolve a retained README id or owner/name.")
     group.add_argument("--styles", action="store_true", help="List conditional style recipes.")
     group.add_argument("--style", metavar="ID", help="Show one conditional style recipe.")
     group.add_argument("--taste-memory", action="store_true", help="Show opt-in explicit creator taste with transfer limits.")
@@ -473,6 +684,12 @@ def main() -> int:
             match_seeds(data, args.match, max(1, args.limit))
         elif args.resolve is not None:
             resolve(data, args.resolve)
+        elif args.readme_samples:
+            list_readme_samples(data)
+        elif args.match_readme is not None:
+            match_readme_samples(data, args.match_readme, max(1, args.limit))
+        elif args.resolve_readme is not None:
+            resolve_readme_sample(data, args.resolve_readme)
         elif args.styles:
             list_styles(data)
         elif args.style is not None:
