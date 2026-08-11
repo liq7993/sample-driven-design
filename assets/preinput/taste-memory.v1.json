@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "scope": "opt_in_creator_taste",
+  "policy": "Load only for the documented creator, the same continuing project, or an explicit opt-in. Never treat this file as public-reference truth or another user's preference.",
+  "entries": [
+    {
+      "id": "semantic-emphasis-over-arbitrary-offset",
+      "status": "explicit_modification",
+      "observed_at": "2026-08-11",
+      "provenance": {
+        "kind": "user_artifact_feedback",
+        "artifact": "Chinese literary website headline",
+        "digest": "The user rejected accidental-looking positional mismatch in a paired headline and proposed opacity or color changes on the semantic keywords instead."
+      },
+      "hypothesis": "For paired Chinese display lines with a clear syntactic relationship, the creator prefers stable alignment and semantic contrast through restrained luminance, opacity, or project-semantic color over arbitrary spatial offset.",
+      "evidence": [
+        "Rejected a four-line emergency wrap that looked like accidental displacement.",
+        "Requested that the words meaning dark and empty carry the contrast through fading or color."
+      ],
+      "confidence": 0.9,
+      "operator": {
+        "preserve": ["selectable text", "manual line structure", "shared alignment edge", "plain semantic reading"],
+        "vary": ["luminance", "opacity", "project-semantic hue", "real font weight"],
+        "reject": ["offset without a reading-order job", "hue as the only semantic carrier", "keyword fading below readability"]
+      },
+      "counterexamples": [
+        "Kinetic typography in which displacement represents time, instability, speaker change, or a measurable interaction state.",
+        "Editorial marginalia whose offset has a named annotation or navigation role."
+      ],
+      "transfer_limits": [
+        "Applies most strongly to short Chinese hero, chapter, artwork, and literary display lines.",
+        "Does not ban asymmetry across unrelated content blocks.",
+        "Does not require red; color must come from the current project's semantic palette.",
+        "Does not permit styling a negated keyword in a way that reverses the sentence during fast scanning."
+      ],
+      "required_tests": [
+        "Exact two-line structure at wide, middle, and narrow viewports with actual and forced-fallback fonts.",
+        "Visual ink and crop inspection rather than DOM boxes alone.",
+        "Grayscale, low-brightness, no-image, and forced-colors hierarchy checks.",
+        "Fast-scan check for negation scope and punctuation attachment."
+      ]
+    }
+  ]
+}

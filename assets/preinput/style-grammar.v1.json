@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "principle": "A style is a conditional relation set, never a brand skin.",
+  "axes": {
+    "structure": ["single-stage","chapter-scroll","editorial-stream","tool-shell","catalog-grid","split-field","spatial-canvas"],
+    "density": ["ceremonial-low","airy","balanced","information-rich","operational-dense"],
+    "typography": ["neo-grotesk","humanist-sans","song-editorial","kai-literary","xingkai-accent","mono-technical","display-hybrid"],
+    "material": ["flat-paper","ink-paper","soft-glass","polished-metal","fabric-warm","high-contrast-screen","raw-utility"],
+    "imagery": ["product-evidence","artifact-led","documentary","editorial-art","illustration-system","data-first","type-led","mixed-media"],
+    "motion": ["none","micro-state","continuity","chapter-reveal","spatial","cinematic-controlled"],
+    "tone": ["quiet-confident","warm-human","precise-technical","literary","playful","institutional","urgent-commercial"],
+    "evidence": ["spec-led","demo-led","case-led","artifact-led","process-led","editorial-led","trust-led"],
+    "chrome": ["invisible","minimal","editorial","tool-like","commerce-forward"],
+    "commerce": ["none","soft-conversion","balanced","direct-response","catalog-first"]
+  },
+  "presets": [
+    {"id":"monumental-product","label":"纪念碑式产品叙事","applies_when":["单一旗舰","强素材","少量关键证据"],"recipe":{"structure":"chapter-scroll","density":"ceremonial-low","typography":"neo-grotesk","material":"polished-metal","imagery":"product-evidence","motion":"chapter-reveal","tone":"quiet-confident","evidence":"demo-led","chrome":"minimal","commerce":"soft-conversion"},"counterforce":"加入可比较规格或真实使用证据，防止只剩广告片。","reject_when":["素材不足","任务以检索比较为主"]},
+    {"id":"chinese-editorial","label":"中文编辑叙事","applies_when":["中文长短文共存","内容具有作者性","需要章节节奏"],"recipe":{"structure":"editorial-stream","density":"balanced","typography":"song-editorial","material":"ink-paper","imagery":"editorial-art","motion":"continuity","tone":"literary","evidence":"editorial-led","chrome":"editorial","commerce":"none"},"counterforce":"交互标签与说明改用黑体，避免正文气质侵入控件。","reject_when":["高频操作工具","大量短促实时数据"]},
+    {"id":"conversation-studio","label":"对话工作室","applies_when":["AI 对话","长时间阅读","内容需复制和回看"],"recipe":{"structure":"tool-shell","density":"balanced","typography":"humanist-sans","material":"flat-paper","imagery":"type-led","motion":"micro-state","tone":"warm-human","evidence":"artifact-led","chrome":"tool-like","commerce":"none"},"counterforce":"允许回答区局部楷体或宋体声部，但输入、代码和状态保持工具字体。","reject_when":["纯营销首页"]},
+    {"id":"research-console","label":"研究控制台","applies_when":["证据链","多源检索","需要高密度状态"],"recipe":{"structure":"split-field","density":"operational-dense","typography":"mono-technical","material":"raw-utility","imagery":"data-first","motion":"micro-state","tone":"precise-technical","evidence":"process-led","chrome":"tool-like","commerce":"none"},"counterforce":"结论区切回人文黑体并增加段间呼吸。","reject_when":["情绪性品牌展示"]},
+    {"id":"museum-archive","label":"博物馆档案","applies_when":["展览","藏品","时间与出处重要"],"recipe":{"structure":"editorial-stream","density":"information-rich","typography":"song-editorial","material":"flat-paper","imagery":"artifact-led","motion":"continuity","tone":"institutional","evidence":"artifact-led","chrome":"editorial","commerce":"none"},"counterforce":"用清晰索引和筛选抵消策展文字的抽象。","reject_when":["单一快消产品转化"]},
+    {"id":"warm-craft-commerce","label":"温润手作商业","applies_when":["工艺","材料","生活方式品牌"],"recipe":{"structure":"editorial-stream","density":"airy","typography":"display-hybrid","material":"fabric-warm","imagery":"documentary","motion":"continuity","tone":"warm-human","evidence":"process-led","chrome":"minimal","commerce":"balanced"},"counterforce":"价格、规格、退换信息保持直接，不诗化。","reject_when":["高性能技术产品"]},
+    {"id":"high-density-market","label":"高密度市场","applies_when":["大量商品","促销与筛选并重","用户目标明确"],"recipe":{"structure":"catalog-grid","density":"operational-dense","typography":"neo-grotesk","material":"high-contrast-screen","imagery":"product-evidence","motion":"micro-state","tone":"urgent-commercial","evidence":"spec-led","chrome":"commerce-forward","commerce":"catalog-first"},"counterforce":"建立强对齐与分层色彩，避免每个模块同时尖叫。","reject_when":["单一奢侈品叙事"]},
+    {"id":"playful-world","label":"游乐世界观","applies_when":["游戏","角色","年轻社群","世界观"],"recipe":{"structure":"spatial-canvas","density":"balanced","typography":"display-hybrid","material":"high-contrast-screen","imagery":"mixed-media","motion":"spatial","tone":"playful","evidence":"artifact-led","chrome":"minimal","commerce":"soft-conversion"},"counterforce":"用稳定导航与正文声部承接夸张标题。","reject_when":["严肃公共服务"]},
+    {"id":"civic-clarity","label":"公共服务清晰度","applies_when":["政务","医疗流程","不可逆操作","低容错"],"recipe":{"structure":"editorial-stream","density":"information-rich","typography":"humanist-sans","material":"flat-paper","imagery":"data-first","motion":"none","tone":"institutional","evidence":"trust-led","chrome":"tool-like","commerce":"none"},"counterforce":"只在低风险导览处加入温度，任务文字保持直白。","reject_when":["沉浸式娱乐活动"]},
+    {"id":"quiet-fashion","label":"克制时装编辑","applies_when":["系列展示","强摄影","低频高价值商品"],"recipe":{"structure":"single-stage","density":"ceremonial-low","typography":"display-hybrid","material":"flat-paper","imagery":"editorial-art","motion":"cinematic-controlled","tone":"quiet-confident","evidence":"artifact-led","chrome":"invisible","commerce":"soft-conversion"},"counterforce":"商品详情必须恢复尺码、材质、库存与可用按钮。","reject_when":["素材普通","高频比价目录"]},
+    {"id":"technical-proof","label":"技术证明链","applies_when":["开发者工具","硬实力","复杂能力需解释"],"recipe":{"structure":"chapter-scroll","density":"information-rich","typography":"mono-technical","material":"high-contrast-screen","imagery":"data-first","motion":"continuity","tone":"precise-technical","evidence":"demo-led","chrome":"minimal","commerce":"balanced"},"counterforce":"在每段技术证据前先说明用户收益。","reject_when":["没有可验证演示或数据"]},
+    {"id":"poetic-minimal","label":"诗性留白","applies_when":["艺术项目","文化短篇","意象比功能更重要"],"recipe":{"structure":"single-stage","density":"ceremonial-low","typography":"kai-literary","material":"ink-paper","imagery":"type-led","motion":"continuity","tone":"literary","evidence":"editorial-led","chrome":"invisible","commerce":"none"},"counterforce":"正文补一层白话解释，避免标题承担全部信息。","reject_when":["支付、权限、错误、价格等任务文案"]}
+  ],
+  "composition_rules": [
+    "Choose exactly one structural anchor.",
+    "Choose at most two counterforces and name their jobs.",
+    "A brand reference may contribute relations, never an entire recipe.",
+    "Any axis change must state which project constraint caused it.",
+    "Typography and language decisions may force structure and spacing to rerun."
+  ]
+}
